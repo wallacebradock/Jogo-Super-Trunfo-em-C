@@ -1,0 +1,134 @@
+#include <stdio.h>
+#in   char nome[30];
+    float populacao;   // milhões
+    float area;        // km²
+    float densidade;   // hab/km²
+    float pib;         // trilhões USD
+} Carta;
+
+// Função para exibir uma carta
+void mostrarCarta(Carta c) {
+    printf("\n%s\n", c.nome);
+    printf("População (milhões): %.2f\n", c.populacao);
+    printf("Área (km²): %.2f\n", c.area);
+    printf("Densidade Demográfica (hab/km²): %.2f\n", c.densidade);
+    printf("PIB (trilhões USD): %.2f\n", c.pib);
+}
+
+// Função para obter valor de atributo
+float obterAtributo(Carta c, int atributo) {
+    switch (atributo) {
+        case 1: return c.populacao;
+        case 2: return c.area;
+        case 3: return c.densidade;
+        case 4: return c.pib;
+        default: return 0;
+    }
+}
+
+// Função para obter o nome do atributo
+const char* nomeAtributo(int atributo) {
+    switch (atributo) {
+        case 1: return "População";
+        case 2: return "Área";
+        case 3: return "Densidade Demográfica";
+        case 4: return "PIB";
+        default: return "Desconhecido";
+    }
+}
+
+// Função para determinar os dois melhores atributos de um país
+void escolherMelhoresAtributos(Carta c, int *a1, int *a2) {
+    // Cria um vetor com todos os atributos
+    float valores[4] = {c.populacao, c.area, c.densidade, c.pib};
+
+    // Densidade é invertida porque menor é melhor
+    float comparativos[4] = {c.populacao, c.area, -c.densidade, c.pib};
+
+    int melhor = 0, segundo = 1;
+
+    // Encontra os dois maiores valores no vetor comparativos
+    for (int i = 0; i < 4; i++) {
+        if (comparativos[i] > comparativos[melhor]) {
+            segundo = melhor;
+            melhor = i;
+        } else if (i != melhor && comparativos[i] > comparativos[segundo]) {
+            segundo = i;
+        }
+    }
+
+    *a1 = melhor + 1;
+    *a2 = segundo + 1;
+}
+
+int main() {
+    // Cartas pré-cadastradas
+    Carta carta1 = {"Brasil", 214.0, 8516.0, 25.1, 2.08};
+    Carta carta2 = {"Japão", 125.0, 377.0, 331.0, 4.94};
+
+    int atributo1, atributo2;
+    float valor1_c1, valor1_c2, valor2_c1, valor2_c2;
+    float soma1, soma2;
+
+    printf("\n");
+    printf("JOGO SUPER TRUNFO\n");
+    printf("\n");
+
+    mostrarCarta(carta1);
+    mostrarCarta(carta2);
+
+    // Escolhe automaticamente os dois melhores atributos do Brasil (ou poderia ser um jogador IA)
+    escolherMelhoresAtributos(carta1, &atributo1, &atributo2);
+
+    printf("\n%s escolheu automaticamente os atributos: %s e %s\n",
+           carta1.nome, nomeAtributo(atributo1), nomeAtributo(atributo2));
+
+    // Pega os valores correspondentes
+    valor1_c1 = obterAtributo(carta1, atributo1);
+    valor1_c2 = obterAtributo(carta2, atributo1);
+    valor2_c1 = obterAtributo(carta1, atributo2);
+    valor2_c2 = obterAtributo(carta2, atributo2);
+
+    // Comparação dos dois atributos
+    int vencedor1, vencedor2;
+    vencedor1 = (atributo1 == 3)
+                    ? (valor1_c1 < valor1_c2 ? 1 : (valor1_c1 > valor1_c2 ? 2 : 0))
+                    : (valor1_c1 > valor1_c2 ? 1 : (valor1_c1 < valor1_c2 ? 2 : 0));
+
+    vencedor2 = (atributo2 == 3)
+                    ? (valor2_c1 < valor2_c2 ? 1 : (valor2_c1 > valor2_c2 ? 2 : 0))
+                    : (valor2_c1 > valor2_c2 ? 1 : (valor2_c1 < valor2_c2 ? 2 : 0));
+
+    // Soma total
+    soma1 = valor1_c1 + valor2_c1;
+    soma2 = valor1_c2 + valor2_c2;
+
+    printf("\nCOMPARAÇÃO\n");
+    printf("\nAtributo 1: %s\n", nomeAtributo(atributo1));
+    printf("%s: %.2f | %s: %.2f\n", carta1.nome, valor1_c1, carta2.nome, valor1_c2);
+    printf("Vencedor neste atributo: %s\n",
+           vencedor1 == 1 ? carta1.nome : (vencedor1 == 2 ? carta2.nome : "Empate"));
+
+    printf("\nAtributo 2: %s\n", nomeAtributo(atributo2));
+    printf("%s: %.2f | %s: %.2f\n", carta1.nome, valor2_c1, carta2.nome, valor2_c2);
+    printf("Vencedor neste atributo: %s\n",
+           vencedor2 == 1 ? carta1.nome : (vencedor2 == 2 ? carta2.nome : "Empate"));
+
+    printf("\nSOMA FINAL\n");
+    printf("%s: %.2f | %s: %.2f\n", carta1.nome, soma1, carta2.nome, soma2);
+
+    if (soma1 > soma2)
+        printf("\n🏆 VENCEDOR FINAL: %s!\n", carta1.nome);
+    else if (soma2 > soma1)
+        printf("\n🏆 VENCEDOR FINAL: %s!\n", carta2.nome);
+    else
+        printf("\n⚖️ EMPATE!\n");
+
+    printf("\n");
+    return 0;
+}
+clude <string.h>
+
+// Estrutura que define uma carta
+typedef struct {
+ 
